@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEFANIA SHOP </title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff;padding:4px}
+.header{background:#e71d1d;color:#fff;padding:6px;text-align:center;border-radius:6px}
+.header h1{font-size:18px}.header h1 span{color:#FFC107}
+.header p{font-size:11px}
+.card{background:#fff;padding:6px;border-radius:6px;margin:4px 0;border:1px solid #ddd}
+input,select{width:100%;padding:8px;margin:2px 0;border-radius:6px;border:1px solid #ccc;font-size:13px}
+button{width:100%;padding:9px;border:none;border-radius:14px;font-weight:bold;cursor:pointer;margin-top:4px;font-size:13px}
+.btn-black{background:#000;color:#fff}.btn-green{background:#25D366;color:#fff}.btn-blue{background:#1976D2;color:#fff}.btn-red{background:red;color:#fff}.btn-gold{background:#FFC107;color:#000}
+.pdf-btn{background:#871a1a;color:#fff}.wa-btn{background:#25D366;color:#fff}.excel-btn{background:#217346;color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #1d631d;padding:5px 3px;text-align:center;font-size:12px}
+th{background:#a81212;color:#fff}
+td input{width:100%;padding:5px;text-align:center;font-size:12px;border:1px solid #999;border-radius:4px}
+.low{background:#FFCCCC!important;color:red;font-weight:bold}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.sum-box{background:#FFF3E0;padding:8px;border-radius:8px;text-align:center;border:1px solid #FF9800}
+.sum-box b{font-size:16px}
+@media print{
+  @page{size:A4;margin:8mm}
+  button,.no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>🔋 ZEFANIA SHOP - <span> dashboard</span></h1>
+<p>Titus Soka • 0997570761 • Empty - You Add • Stock + Expense • Net Profit</p>
+</div>
+
+<div class="card">
+<div class="sum">
+<div class="sum-box">Sales Today<br><b id="totalSales">MK 0</b></div>
+<div class="sum-box">Expense<br><b id="totalExpense" style="color:red">MK 0</b></div>
+<div class="sum-box" style="background:#000;color:#fff">NET PROFIT<br><b id="netProfit" style="color:#FFC107">MK 0</b></div>
+<div class="sum-box">Gross Profit<br><b id="totalProfit" style="color:green">MK 0</b></div>
+<div class="sum-box">Stock Left<br><b id="totalStock">0 pcs</b></div>
+<div class="sum-box">Low Stock<br><b id="lowStockCount" style="color:red">0</b></div>
+</div>
+<p style="text-align:center;font-size:11px">NET = Gross Profit - Expense • Cash = Sales - Expense: <b id="cashInHand">MK 0</b></p>
+</div>
+
+<div class="card no-print" style="border:2px solid #1B5E20">
+<h3 style="text-align:center">➕ ADD PRODUCT - YOU ADD YOURSELF</h3>
+<input id="newName" placeholder="Product Name e.g. Itel Battery">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px">
+<input id="newBuy" type="number" placeholder="Buying MK">
+<input id="newSell" type="number" placeholder="Selling MK">
+<input id="newQty" type="number" placeholder="Qty">
+<button type="button" class="btn-green" onclick="addProduct()">➕ ADD</button>
+</div>
+<button type="button" class="btn-gold" onclick="addBlank(5)">➕ ADD 5 BLANK ROWS</button>
+</div>
+
+<div class="card no-print" style="border:2px solid red">
+<h3 style="text-align:center">💸 EXPENSE</h3>
+<input id="expName" placeholder="Expense Name e.g. Transport">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+<input id="expAmount" type="number" placeholder="Amount MK">
+<button type="button" class="btn-red" onclick="addExpense()">➕ ADD EXPENSE</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:4px">
+<button type="button" class="btn-gold" onclick="quickExpense('Transport',3000)">🚌 Transport 3,000</button>
+<button type="button" class="btn-gold" onclick="quickExpense('Airtime',1000)">📱 Airtime 1,000</button>
+<button type="button" class="btn-gold" onclick="quickExpense('Lunch',2000)">🍽️ Lunch 2,000</button>
+</div>
+<!-- EXPENSE - ONLY 3 COLUMNS! -->
+<table>
+<tr><th>Expense Name</th><th>Amount</th><th class="no-print">DEL</th></tr>
+<tbody id="expenseBody"></tbody>
+</table>
+<div id="emptyExpense" style="text-align:center;padding:6px;font-weight:bold">No expense yet</div>
+</div>
+
+<div class="card">
+<h3 style="text-align:center">📦 STOCK - ONLY 6 COLUMNS - Fits Screen!</h3>
+<p style="text-align:center;font-size:11px">Product | Buying | Selling | Qty | Profit | SELL - That's all! No many columns!</p>
+<table>
+<thead>
+<tr>
+<th>Product Name</th>
+<th>Buying<br>MK</th>
+<th>Selling<br>MK</th>
+<th>Qty</th>
+<th>Profit<br>MK</th>
+<th class="no-print">SELL / ADD</th>
+</tr>
+</thead>
+<tbody id="stockBody"></tbody>
+</table>
+<div id="emptyMsg" style="text-align:center;padding:10px;font-weight:bold">No products yet - EMPTY! Add yourself above!</div>
+
+<div class="card no-print" style="background:#E8F5E9">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+<button type="button" class="excel-btn" onclick="exportExcel()">📊 EXCEL</button>
+<button type="button" class="wa-btn" onclick="sendWA()">💬 WhatsApp</button>
+<button type="button" class="btn-black" onclick="saveAll()">💾 SAVE</button>
+</div>
+</div>
+<button type="button" class="btn-red no-print" onclick="resetDay()">🔄 NEW DAY - Reset Sold + Expense</button>
+<button type="button" class="btn-red no-print" onclick="clearAll()">🗑️ DELETE ALL</button>
+</div>
+
+<script>
+var products=[];
+try{ products=JSON.parse(localStorage.getItem("zefania_shop")||"[]"); }catch(e){ products=[]; }
+var expenses=[];
+try{ expenses=JSON.parse(localStorage.getItem("zefania_expense")||"[]"); }catch(e){ expenses=[]; }
+function saveAll(){ try{ localStorage.setItem("zefania_shop",JSON.stringify(products)); localStorage.setItem("zefania_expense",JSON.stringify(expenses)); }catch(e){} }
+function fmt(n){ return "MK "+Number(n||0).toLocaleString(); }
+function addProduct(){
+  var name=document.getElementById("newName").value.trim();
+  var buy=Number(document.getElementById("newBuy").value)||0;
+  var sell=Number(document.getElementById("newSell").value)||0;
+  var qty=Number(document.getElementById("newQty").value)||0;
+  if(!name){ alert("Type Product Name!"); return; }
+  products.push({name:name, buy:buy, sell:sell, qty:qty, sold:0});
+  document.getElementById("newName").value=""; document.getElementById("newBuy").value=""; document.getElementById("newSell").value=""; document.getElementById("newQty").value="";
+  saveAll(); renderAll();
+  alert("✅ ADDED! "+name+" - Profit: MK "+(sell-buy).toLocaleString());
+}
+function addBlank(n){
+  for(var i=0;i<n;i++) products.push({name:"", buy:0, sell:0, qty:0, sold:0});
+  saveAll(); renderAll();
+}
+function sellOne(i){
+  if(products[i].qty<=0){ alert("Out of Stock! "+products[i].name); return; }
+  products[i].qty--; products[i].sold++;
+  saveAll(); renderAll();
+}
+function addOne(i){ products[i].qty++; saveAll(); renderAll(); }
+function deleteProduct(i){ if(confirm("Delete "+(products[i].name||"this")+"?")){ products.splice(i,1); saveAll(); renderAll(); } }
+function clearAll(){ if(confirm("Delete ALL?")){ products=[]; saveAll(); renderAll(); } }
+function resetDay(){
+  if(confirm("New Day? Reset Sold + Expense? Stock stays!")){
+    products.forEach(function(p){ p.sold=0; }); expenses=[];
+    saveAll(); renderAll();
+  }
+}
+function updateField(i, field, val){
+  if(field==="name") products[i].name=val;
+  else products[i][field]=Number(val)||0;
+  saveAll();
+  if(field!=="name") renderAll(); else calcOnly();
+}
+function addExpense(){
+  var name=document.getElementById("expName").value.trim();
+  var amount=Number(document.getElementById("expAmount").value)||0;
+  if(!name){ alert("Type Expense Name!"); return; }
+  if(!amount){ alert("Type Amount!"); return; }
+  expenses.push({name:name, amount:amount});
+  document.getElementById("expName").value=""; document.getElementById("expAmount").value="";
+  saveAll(); renderAll();
+  alert("✅ EXPENSE ADDED! "+name+" - MK "+amount.toLocaleString());
+}
+function quickExpense(name, amount){
+  expenses.push({name:name, amount:amount});
+  saveAll(); renderAll();
+  alert("✅ "+name+" - MK "+amount.toLocaleString());
+}
+function deleteExpense(i){ if(confirm("Delete "+expenses[i].name+"?")){ expenses.splice(i,1); saveAll(); renderAll(); } }
+function calcOnly(){
+  var totalStock=products.reduce(function(a,p){ return a+Number(p.qty||0); },0);
+  var totalSales=products.reduce(function(a,p){ return a+Number(p.sold||0)*Number(p.sell||0); },0);
+  var gross=products.reduce(function(a,p){ return a+Number(p.sold||0)*(Number(p.sell||0)-Number(p.buy||0)); },0);
+  var expTotal=expenses.reduce(function(a,e){ return a+Number(e.amount||0); },0);
+  var net=gross-expTotal;
+  var cash=totalSales-expTotal;
+  var low=products.filter(function(p){ return Number(p.qty||0)<=5; }).length;
+  document.getElementById("totalSales").innerText=fmt(totalSales);
+  document.getElementById("totalExpense").innerText=fmt(expTotal);
+  document.getElementById("netProfit").innerText=fmt(net);
+  document.getElementById("netProfit").style.color=net<0? "red":"#FFC107";
+  document.getElementById("totalProfit").innerText=fmt(gross);
+  document.getElementById("totalStock").innerText=totalStock+" pcs";
+  document.getElementById("lowStockCount").innerText=low;
+  document.getElementById("cashInHand").innerText=fmt(cash);
+  return {gross:gross, expTotal:expTotal, net:net, totalSales:totalSales};
+}
+function renderAll(){
+  var body=document.getElementById("stockBody");
+  var empty=document.getElementById("emptyMsg");
+  if(products.length===0){ body.innerHTML=""; empty.style.display="block"; }
+  else{
+    empty.style.display="none";
+    body.innerHTML=products.map(function(p,i){
+      var profit=p.sell-p.buy;
+      var isLow=Number(p.qty||0)<=5;
+      return "<tr class='"+(isLow?"low":"")+"'>"+
+      "<td style='text-align:left'><input type='text' value='"+(p.name||"").replace(/'/g,"")+"' oninput='updateField("+i+",\"name\",this.value)' placeholder='Product Name' style='text-align:left'><br><small>"+(p.qty===0?"❌ OUT":isLow?"⚠️ LOW":"✅ OK")+" • Sold: "+(p.sold||0)+"</small></td>"+
+      "<td><input type='number' value='"+p.buy+"' oninput='updateField("+i+",\"buy\",this.value)'></td>"+
+      "<td><input type='number' value='"+p.sell+"' oninput='updateField("+i+",\"sell\",this.value)'></td>"+
+      "<td><input type='number' value='"+p.qty+"' oninput='updateField("+i+",\"qty\",this.value)'></td>"+
+      "<td><b style='color:"+(profit<0?"red":"green")+"'>"+profit.toLocaleString()+"</b><br><small>Total: "+(profit*p.qty).toLocaleString()+"</small></td>"+
+      "<td class='no-print'><button style='background:#25D366;color:#fff;border:none;padding:6px;border-radius:8px;width:auto;cursor:pointer' onclick='sellOne("+i+")'>SELL 1</button> <button style='background:#000;color:#fff;border:none;padding:6px;border-radius:8px;width:auto;cursor:pointer' onclick='addOne("+i+")'>+ ADD 1</button><br><button style='background:red;color:#fff;border:none;padding:5px;border-radius:8px;width:auto;margin-top:3px;cursor:pointer' onclick='deleteProduct("+i+")'>DEL</button></td>"+
+      "</tr>";
+    }).join("");
+  }
+  var eBody=document.getElementById("expenseBody");
+  var eEmpty=document.getElementById("emptyExpense");
+  if(expenses.length===0){ eBody.innerHTML=""; eEmpty.style.display="block"; }
+  else{
+    eEmpty.style.display="none";
+    eBody.innerHTML=expenses.map(function(e,i){
+      return "<tr><td style='text-align:left'>"+e.name+"</td><td style='color:red;font-weight:bold'>"+fmt(e.amount)+"</td><td class='no-print'><button style='background:red;color:#fff;border:none;padding:4px 8px;border-radius:6px;width:auto;cursor:pointer' onclick='deleteExpense("+i+")'>DEL</button></td></tr>";
+    }).join("");
+  }
+  calcOnly();
+}
+function exportExcel(){
+  var s=calcOnly();
+  var html="<html><head><meta charset='utf-8'></head><body><h1>ZEFANIA SHOP - Titus Soka</h1><p>Sales: "+s.totalSales+" | Expense: "+s.expTotal+" | Net: "+s.net+"</p><table border='1'><tr><th>Product</th><th>Buying</th><th>Selling</th><th>Qty</th><th>Profit</th><th>Sold</th></tr>";
+  products.forEach(function(p){ html+="<tr><td>"+p.name+"</td><td>"+p.buy+"</td><td>"+p.sell+"</td><td>"+p.qty+"</td><td>"+(p.sell-p.buy)+"</td><td>"+(p.sold||0)+"</td></tr>"; });
+  html+="</table><h2>Expense</h2><table border='1'><tr><th>Expense</th><th>Amount</th></tr>";
+  expenses.forEach(function(e){ html+="<tr><td>"+e.name+"</td><td>"+e.amount+"</td></tr>"; });
+  html+="</table></body></html>";
+  var blob=new Blob([html], {type:"application/vnd.ms-excel"});
+  var link=document.createElement("a"); link.href=URL.createObjectURL(blob); link.download="ZEFANIA_Shop.xls"; document.body.appendChild(link); link.click(); document.body.removeChild(link);
+  alert("✅ EXCEL DOWNLOADED!");
+}
+function getText(){
+  var s=calcOnly();
+  var text="🔋 ZEFANIA SHOP - Titus Soka - 0997570761\n\nSTOCK:\n";
+  products.forEach(function(p,i){ text+=(i+1)+". "+p.name+" - Buy "+p.buy+" - Sell "+p.sell+" - Qty "+p.qty+" - Sold "+(p.sold||0)+"\n"; });
+  text+="\nEXPENSE:\n";
+  expenses.forEach(function(e,i){ text+=(i+1)+". "+e.name+" - MK "+e.amount+"\n"; });
+  text+="\nSales: MK "+s.totalSales.toLocaleString()+"\nExpense: MK "+s.expTotal.toLocaleString()+"\nNET PROFIT: MK "+s.net.toLocaleString();
+  return text;
+}
+function sendWA(){ window.open("https://wa.me/265997570761?text="+encodeURIComponent(getText()),"_blank"); }
+renderAll();
+</script>
+</body>
+</html>
